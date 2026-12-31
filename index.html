@@ -11,7 +11,6 @@
             --primary: #93C5FD;
             --bg: #111827;
             --card: #1F2937;
-            --card-dark: #0F172A;
             --border: #374151;
             --border-light: #4B5563;
             --text: #F9FAFB;
@@ -21,6 +20,7 @@
             --danger: #EF4444;
             --warning: #F59E0B;
             --gold: #D4AF37;
+            --costco: #E31837;
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -41,7 +41,6 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
 
-        /* Layout */
         .app-shell {
             min-height: 100vh;
             display: flex;
@@ -99,7 +98,6 @@
             padding: 16px;
         }
 
-        /* Cards */
         .card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -161,7 +159,6 @@
             align-items: center;
         }
 
-        /* Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -211,7 +208,6 @@
             color: #6B7280;
         }
 
-        /* Platforms Grid */
         .platforms-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -282,7 +278,19 @@
             margin: 8px 0;
             border-radius: 8px;
             background: rgba(120, 53, 15, 0.18);
-            border: 1px solid rgba(212, 175, 55, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+        }
+
+        .costco-cb-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            background: rgba(136, 19, 55, 0.2);
+            border: 1px solid rgba(227, 24, 55, 0.42);
         }
 
         .credit-grid {
@@ -356,7 +364,6 @@
             font-size: 14px;
         }
 
-        /* Command Tabs & Inputs */
         .cmd-header {
             display: flex;
             flex-wrap: wrap;
@@ -467,7 +474,6 @@
         .feedback-error { background: rgba(127, 29, 29, 0.35); border-color: #B91C1C; color: #FECACA; }
         .feedback-info { background: rgba(30, 58, 138, 0.35); border-color: #1D4ED8; color: #DBEAFE; }
 
-        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -507,6 +513,7 @@
         .btn-yellow { background: #CA8A04; color: #fff; }
         .btn-purple-soft { background: rgba(88, 28, 135, 0.45); color: #C084FC; border-color: #6B21A8; }
         .btn-amber-soft { background: rgba(120, 53, 15, 0.48); color: #FCD34D; border-color: rgba(180, 83, 9, 0.65); }
+        .btn-rose-soft { background: rgba(136, 19, 55, 0.5); color: #FDA4AF; border-color: rgba(227, 24, 55, 0.65); }
 
         .btn-tab { background: var(--bg); color: var(--muted); border-color: var(--border); font-size: 12px; padding: 7px 12px; }
         .btn-tab.active { background: #2563EB; color: #fff; border-color: #3B82F6; }
@@ -517,7 +524,6 @@
         .btn-link { background: transparent; border: none; color: var(--muted); font-size: 12px; cursor: pointer; padding: 4px 8px; }
         .btn-link:hover { color: #fff; }
 
-        /* Badges & Helpers */
         .badge-due {
             background: var(--danger);
             color: #fff;
@@ -554,6 +560,7 @@
         .text-danger { color: var(--danger); }
         .text-blue { color: #60A5FA; }
         .text-amber { color: #FCD34D; }
+        .text-rose { color: #FDA4AF; }
         .text-muted { color: var(--muted); }
         .text-white { color: #fff; }
         .font-bold { font-weight: 700; }
@@ -666,7 +673,6 @@
             cursor: pointer;
         }
 
-        /* Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -756,7 +762,6 @@
 
         <main class="main-content">
 
-            <!-- CENTRO DE COMANDOS: CÓDIGO DEL CHAT + IA DIRECTA -->
             <section class="card cmd-card">
                 <div class="cmd-header">
                     <div class="tabs-row">
@@ -767,7 +772,7 @@
                 </div>
 
                 <div id="panelCodigo">
-                    <textarea id="quickCodeInput" rows="3" class="textarea textarea-code custom-scrollbar" placeholder="Pega aquí el código JSON o líneas cortas. Ej:&#10;GASTO_EFE | 200 | Gasolina&#10;DEP_DEB | bbva | 2500&#10;MSI | citibanamex | 6000 | Celular | 12 | 3"></textarea>
+                    <textarea id="quickCodeInput" rows="3" class="textarea textarea-code custom-scrollbar" placeholder="Pega aquí el código JSON o líneas cortas. Ej:&#10;GASTO_EFE | 200 | Gasolina&#10;GASTO_CRE | citibanamex | 300 | Gasolina&#10;GASTO_CRE | costco | 1500 | Despensa Costco&#10;MSI | costco | 6000 | Pantalla | 12 | 3"></textarea>
 
                     <div class="cmd-actions">
                         <div class="row-wrap">
@@ -783,17 +788,21 @@
                         <summary>Ver guía rápida de códigos e IDs de tus tarjetas</summary>
                         <div class="guide-body">
                             <p style="font-family: inherit;"><b>IDs activos actualmente:</b> <span id="listaIdsTarjetas" class="text-amber font-mono">cargando...</span></p>
+                            <p style="font-family: inherit;" class="text-muted">Para no confundirlas: usa <b>citibanamex</b> (o <b>oro</b>) para Citibanamex Oro, y <b>costco</b> para Citibanamex Costco.</p>
                             <p>• GASTO_EFE | 200 | Gasolina</p>
                             <p>• ING_EFE | 500</p>
                             <p>• DEP_DEB | bbva | 2500</p>
                             <p>• DEP_MELI | mercadopago | 1000</p>
-                            <p>• DEP_PREMIA | citibanamex | 42pts <span class="text-muted">(o en pesos: 4.20)</span></p>
-                            <p>• USO_PREMIA | citibanamex | 100 | Supermercado</p>
-                            <p>• GASTO_CRE | citibanamex | 300 | Gasolina <span class="text-muted">(agrega | sin_premia si no da puntos)</span></p>
-                            <p>• MSI | citibanamex | 12000 | Laptop | 12 | 3 <span class="text-muted">(total | concepto | meses | pagos hechos)</span></p>
-                            <p>• PAGO | citibanamex | bbva_debito | 1500</p>
+                            <p>• DEP_PREMIA | oro | 42pts <span class="text-muted">(o en pesos: 4.20)</span></p>
+                            <p>• USO_PREMIA | oro | 100 | Supermercado</p>
+                            <p>• DEP_CB | costco | 120 <span class="text-muted">(abonar reembolso Costco)</span></p>
+                            <p>• USO_CB | costco | 120 | Certificado anual</p>
+                            <p>• GASTO_CRE | oro | 300 | Gasolina <span class="text-muted">(suma Premia; agrega | sin_premia si no aplica)</span></p>
+                            <p>• GASTO_CRE | costco | 1500 | Despensa Costco <span class="text-muted">(detecta Costco auto; flags: en_costco, sin_cashback)</span></p>
+                            <p>• MSI | costco | 12000 | Laptop | 12 | 3 <span class="text-muted">(total | concepto | meses | pagos hechos)</span></p>
+                            <p>• PAGO | costco | bbva_debito | 1500</p>
                             <p>• TRANS | bbva_debito | efectivo | 500</p>
-                            <p>• CORTE | citibanamex &nbsp;|&nbsp; ING_SEM | 5000</p>
+                            <p>• CORTE | oro &nbsp;|&nbsp; CORTE | costco &nbsp;|&nbsp; ING_SEM | 5000</p>
                             <p style="font-family: inherit;" class="text-muted">También acepta directamente un bloque <b>JSON</b> (con o sin <code>&#96;&#96;&#96;json</code>).</p>
                         </div>
                     </details>
@@ -801,7 +810,7 @@
 
                 <div id="panelIA" class="ia-row hidden">
                     <span style="font-size: 22px;">🤖</span>
-                    <input type="text" id="aiCommand" class="input" style="flex:1;" placeholder="Dile a la IA qué hacer... (Ej. 'Gasto de 300 en Citibanamex para gasolina')">
+                    <input type="text" id="aiCommand" class="input" style="flex:1;" placeholder="Dile a la IA qué hacer... (Ej. 'Gasto de 1500 en Costco para despensa en Costco')">
                     <div class="row">
                         <button onclick="procesarComandoIA()" id="btnSendIA" class="btn btn-md btn-blue btn-flex">Ejecutar</button>
                         <button onclick="configurarAPIKey()" class="btn btn-md btn-gray" title="Configurar API Key de Gemini">⚙️</button>
@@ -809,7 +818,6 @@
                 </div>
             </section>
 
-            <!-- LIQUIDEZ TOTAL -->
             <section class="card liq-card">
                 <div class="liq-top">
                     <div>
@@ -826,7 +834,6 @@
                 </div>
             </section>
 
-            <!-- RESUMEN -->
             <section class="stats-grid">
                 <div class="stat-card">
                     <p class="stat-label">Ingreso Semanal</p>
@@ -861,12 +868,10 @@
                 </div>
             </section>
 
-            <!-- TARJETAS / PLATAFORMAS -->
             <section id="platformsContainer" class="platforms-grid"></section>
         </main>
     </div>
 
-    <!-- MODAL DINÁMICO -->
     <div id="actionModal" class="modal-backdrop hidden">
         <div id="modalDialog" class="modal-dialog">
             <h3 id="modalTitle" class="modal-title">Acción</h3>
@@ -879,7 +884,6 @@
     </div>
 
     <script>
-        // --- CONFIGURACIÓN DE FIREBASE ---
         const firebaseConfig = {
             apiKey: "AIzaSyBSf7iiRfvIRm-Qr-sPcxETVKCiZzlfoTw",
             authDomain: "jineteo-pro.firebaseapp.com",
@@ -917,14 +921,31 @@
                 cuentas: {
                     premia: { balance: 0, tasaCashback: 0.014 },
                     credito: {
-                        limite: 0,
-                        deudaAlCorte: 0,
-                        gastosPostCorte: 0,
-                        fechaCorte: 20,
-                        fechaPago: 10,
-                        pagado: true,
-                        msi: [],
-                        transacciones: []
+                        limite: 0, deudaAlCorte: 0, gastosPostCorte: 0,
+                        fechaCorte: 20, fechaPago: 10, pagado: true,
+                        msi: [], transacciones: []
+                    }
+                }
+            };
+        }
+
+        function crearCitibanamexCostco() {
+            return {
+                id: 'costco',
+                nombre: 'Citibanamex Costco',
+                color: '#E31837',
+                cuentas: {
+                    cashback: {
+                        balance: 0,
+                        tasaGeneral: 0.02,
+                        tasaCostco: 0.03,
+                        incluirEnLiquidez: false,
+                        etiqueta: 'Reembolso Costco'
+                    },
+                    credito: {
+                        limite: 0, deudaAlCorte: 0, gastosPostCorte: 0,
+                        fechaCorte: 1, fechaPago: 20, pagado: true,
+                        msi: [], transacciones: []
                     }
                 }
             };
@@ -940,19 +961,21 @@
                 { concepto: 'YouTube', monto: 40 }, { concepto: 'Carro', monto: 600 },
                 { concepto: 'Mandado', monto: 1500 }, { concepto: 'Gasolina', monto: 1000 }
             ],
-            plataformas: [crearCitibanamexOro()]
+            migracionesAplicadas: { falabellaRemovida: true, citibanamexOro: true, citibanamexCostco: true },
+            plataformas: [crearCitibanamexOro(), crearCitibanamexCostco()]
         };
 
         const PRESET_PLATFORMS = {
-            bbva: { nombre: 'BBVA', id: 'bbva', color: '#004481', credito: true, debito: true, meli: false, premia: false },
-            nu: { nombre: 'Nu', id: 'nu', color: '#820AD1', credito: true, debito: true, meli: false, premia: false },
-            mercadopago: { nombre: 'Mercado Pago', id: 'mercadopago', color: '#009EE3', credito: true, debito: true, meli: true, premia: false },
-            citibanamex: { nombre: 'Citibanamex Oro', id: 'citibanamex', color: '#D4AF37', credito: true, debito: false, meli: false, premia: true, fechaCorte: 20, fechaPago: 10 },
-            plata: { nombre: 'Plata Card', id: 'plata', color: '#F97316', credito: true, debito: false, meli: false, premia: false },
-            didi: { nombre: 'DiDi Card', id: 'didi', color: '#FB923C', credito: true, debito: false, meli: false, premia: false },
-            santander: { nombre: 'Santander', id: 'santander', color: '#EC0000', credito: true, debito: true, meli: false, premia: false },
-            hsbc: { nombre: 'HSBC', id: 'hsbc', color: '#DB0011', credito: true, debito: true, meli: false, premia: false },
-            banorte: { nombre: 'Banorte', id: 'banorte', color: '#EB0029', credito: true, debito: true, meli: false, premia: false }
+            bbva: { nombre: 'BBVA', id: 'bbva', color: '#004481', credito: true, debito: true, meli: false, premia: false, cashback: false },
+            nu: { nombre: 'Nu', id: 'nu', color: '#820AD1', credito: true, debito: true, meli: false, premia: false, cashback: false },
+            mercadopago: { nombre: 'Mercado Pago', id: 'mercadopago', color: '#009EE3', credito: true, debito: true, meli: true, premia: false, cashback: false },
+            citibanamex: { nombre: 'Citibanamex Oro', id: 'citibanamex', color: '#D4AF37', credito: true, debito: false, meli: false, premia: true, cashback: false, fechaCorte: 20, fechaPago: 10 },
+            costco: { nombre: 'Citibanamex Costco', id: 'costco', color: '#E31837', credito: true, debito: false, meli: false, premia: false, cashback: true, fechaCorte: 1, fechaPago: 20 },
+            plata: { nombre: 'Plata Card', id: 'plata', color: '#F97316', credito: true, debito: false, meli: false, premia: false, cashback: false },
+            didi: { nombre: 'DiDi Card', id: 'didi', color: '#FB923C', credito: true, debito: false, meli: false, premia: false, cashback: false },
+            santander: { nombre: 'Santander', id: 'santander', color: '#EC0000', credito: true, debito: true, meli: false, premia: false, cashback: false },
+            hsbc: { nombre: 'HSBC', id: 'hsbc', color: '#DB0011', credito: true, debito: true, meli: false, premia: false, cashback: false },
+            banorte: { nombre: 'Banorte', id: 'banorte', color: '#EB0029', credito: true, debito: true, meli: false, premia: false, cashback: false }
         };
 
         let finanzas = JSON.parse(JSON.stringify(DEFAULT_FINANZAS));
@@ -961,18 +984,21 @@
         window.deudaAcumuladaProyectada = 0;
         window.setupDraft = null;
 
-        // --- MIGRACIÓN Y SANITIZACIÓN ---
         function sanitizarYAplicarMigracion(f) {
             let migrado = false;
             if (!f.gastosSemanalesFijos) f.gastosSemanalesFijos = [];
             if (!f.plataformas) { f.plataformas = []; migrado = true; }
+            if (!f.migracionesAplicadas) f.migracionesAplicadas = {};
             if (typeof f.efectivoEnMano !== 'number') f.efectivoEnMano = Number(f.efectivoEnMano) || 0;
             if (typeof f.ingresoSemanal !== 'number') f.ingresoSemanal = Number(f.ingresoSemanal) || 0;
             if (typeof f.gastosEspontaneosSemana !== 'number') f.gastosEspontaneosSemana = Number(f.gastosEspontaneosSemana) || 0;
 
-            const lenAntes = f.plataformas.length;
-            f.plataformas = f.plataformas.filter(p => !/falabella/.test(normStr(p.id) + ' ' + normStr(p.nombre)));
-            if (f.plataformas.length !== lenAntes) migrado = true;
+            if (!f.migracionesAplicadas.falabellaRemovida) {
+                const lenAntes = f.plataformas.length;
+                f.plataformas = f.plataformas.filter(p => !/falabella/.test(normStr(p.id) + ' ' + normStr(p.nombre)));
+                if (f.plataformas.length !== lenAntes) migrado = true;
+                f.migracionesAplicadas.falabellaRemovida = true;
+            }
 
             f.plataformas.forEach(p => {
                 if (!p.cuentas) p.cuentas = {};
@@ -981,6 +1007,13 @@
                 if (p.cuentas.premia) {
                     p.cuentas.premia.balance = Number(p.cuentas.premia.balance) || 0;
                     if (p.cuentas.premia.tasaCashback === undefined) p.cuentas.premia.tasaCashback = 0.014;
+                }
+                if (p.cuentas.cashback) {
+                    p.cuentas.cashback.balance = Number(p.cuentas.cashback.balance) || 0;
+                    if (p.cuentas.cashback.tasaGeneral === undefined) p.cuentas.cashback.tasaGeneral = 0.02;
+                    if (p.cuentas.cashback.tasaCostco === undefined) p.cuentas.cashback.tasaCostco = 0.03;
+                    if (p.cuentas.cashback.incluirEnLiquidez === undefined) p.cuentas.cashback.incluirEnLiquidez = false;
+                    if (!p.cuentas.cashback.etiqueta) p.cuentas.cashback.etiqueta = 'Reembolso Costco';
                 }
                 if (p.cuentas.credito) {
                     const c = p.cuentas.credito;
@@ -996,24 +1029,42 @@
                 }
             });
 
-            let citi = f.plataformas.find(p => /citibanamex|banamex/.test(normStr(p.id) + ' ' + normStr(p.nombre)));
-            if (!citi) {
-                f.plataformas.push(crearCitibanamexOro());
+            if (!f.migracionesAplicadas.citibanamexOro) {
+                let oro = f.plataformas.find(p => {
+                    const txt = normStr(p.id) + ' ' + normStr(p.nombre);
+                    return !/costco/.test(txt) && (/citibanamex|banamex|\boro\b/.test(txt));
+                });
+                if (!oro) {
+                    f.plataformas.push(crearCitibanamexOro());
+                    migrado = true;
+                } else {
+                    if (!oro.cuentas.premia) { oro.cuentas.premia = { balance: 0, tasaCashback: 0.014 }; migrado = true; }
+                    if (oro.cuentas.credito && oro.cuentas.credito.fechaCorte !== 20 && !oro.cortePersonalizado) {
+                        oro.cuentas.credito.fechaCorte = 20;
+                        migrado = true;
+                    }
+                }
+                f.migracionesAplicadas.citibanamexOro = true;
                 migrado = true;
-            } else {
-                if (!citi.cuentas.premia) {
-                    citi.cuentas.premia = { balance: 0, tasaCashback: 0.014 };
-                    migrado = true;
-                }
-                if (citi.cuentas.credito && citi.cuentas.credito.fechaCorte !== 20 && !citi.cortePersonalizado) {
-                    citi.cuentas.credito.fechaCorte = 20;
-                    migrado = true;
-                }
             }
+
+            if (!f.migracionesAplicadas.citibanamexCostco) {
+                let costco = f.plataformas.find(p => /costco/.test(normStr(p.id) + ' ' + normStr(p.nombre)));
+                if (!costco) {
+                    f.plataformas.push(crearCitibanamexCostco());
+                } else if (!costco.cuentas.cashback) {
+                    costco.cuentas.cashback = {
+                        balance: 0, tasaGeneral: 0.02, tasaCostco: 0.03,
+                        incluirEnLiquidez: false, etiqueta: 'Reembolso Costco'
+                    };
+                }
+                f.migracionesAplicadas.citibanamexCostco = true;
+                migrado = true;
+            }
+
             return migrado;
         }
 
-        // --- FIREBASE ---
         function initFirebase() {
             if (!db) {
                 setSyncBadge('err', '⚠️ Sin Firebase (revisa conexión)');
@@ -1032,7 +1083,7 @@
                     undoStack = data.undo || [];
                     const huboMigracion = sanitizarYAplicarMigracion(finanzas);
                     if (huboMigracion) {
-                        registrarAccion("Migración automática: Se eliminó Falabella y se configuró Citibanamex Oro (corte día 20 + Tarjeta Premia).");
+                        registrarAccion("Configuración actualizada: Citibanamex Oro (corte día 20 + Premia) y Citibanamex Costco (Reembolso Costco) listas.");
                         return;
                     }
                 } else {
@@ -1057,7 +1108,6 @@
             });
         }
 
-        // --- DESHACER ---
         function guardarSnapshot() {
             undoStack.push(JSON.stringify(finanzas));
             if (undoStack.length > 20) undoStack.shift();
@@ -1085,7 +1135,6 @@
             saveData();
         }
 
-        // --- RESPALDOS ---
         function descargarRespaldo() {
             const data = { finanzas: finanzas, historial: historialAcciones, undo: undoStack };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -1118,9 +1167,7 @@
                             alert("¡Respaldo subido a la Nube con éxito!");
                             document.getElementById('fileRespaldo').value = "";
                         });
-                    } else {
-                        alert("El archivo seleccionado no tiene el formato correcto.");
-                    }
+                    } else alert("El archivo seleccionado no tiene el formato correcto.");
                 } catch (err) {
                     alert("Error al leer el archivo .json.");
                 }
@@ -1128,20 +1175,32 @@
             reader.readAsText(file);
         }
 
-        // --- BÚSQUEDA DE TARJETAS ---
         function getCard(id) {
             if (!id) return null;
             const q = normStr(id);
+            const qFlat = q.replace(/\s+/g, '');
+
             let card = finanzas.plataformas.find(p => normStr(p.id) === q || normStr(p.nombre) === q);
             if (card) return card;
-            if (/^(citi|banamex|oro|citibanamexoro)$/.test(q.replace(/\s+/g, ''))) {
-                card = finanzas.plataformas.find(p => /citibanamex|banamex/.test(normStr(p.id) + ' ' + normStr(p.nombre)));
+
+            if (/costco/.test(qFlat)) {
+                card = finanzas.plataformas.find(p => /costco/.test(normStr(p.id) + ' ' + normStr(p.nombre)));
                 if (card) return card;
             }
-            if (/^(mp|meli|mercado)$/.test(q.replace(/\s+/g, ''))) {
+
+            if (/^(citi|banamex|oro|citibanamex|citibanamexoro|banamexoro|citioro)$/.test(qFlat)) {
+                card = finanzas.plataformas.find(p => {
+                    const txt = normStr(p.id) + ' ' + normStr(p.nombre);
+                    return !/costco/.test(txt) && (/citibanamex|banamex|\boro\b/.test(txt));
+                });
+                if (card) return card;
+            }
+
+            if (/^(mp|meli|mercado)$/.test(qFlat)) {
                 card = finanzas.plataformas.find(p => /mercado|meli/.test(normStr(p.id) + ' ' + normStr(p.nombre)));
                 if (card) return card;
             }
+
             return finanzas.plataformas.find(p => normStr(p.id).includes(q) || normStr(p.nombre).includes(q)) || null;
         }
 
@@ -1150,7 +1209,26 @@
             return (finanzas.gastosSemanalesFijos || []).some(g => c.includes(normStr(g.concepto)));
         }
 
-        // --- PESTAÑAS COMANDOS ---
+        function calcularCashbackGasto(card, monto, concepto, opts = {}) {
+            if (opts.sin_premia || opts.sin_cashback) {
+                return { tipo: null, monto: 0, pts: 0, esTiendaCostco: false, tasa: 0 };
+            }
+            if (card.cuentas.premia) {
+                const tasa = card.cuentas.premia.tasaCashback !== undefined ? card.cuentas.premia.tasaCashback : 0.014;
+                const cb = opts.cashback_premia !== undefined ? round2(opts.cashback_premia) : round2(monto * tasa);
+                return { tipo: 'premia', monto: cb, pts: Math.round(cb * 10), esTiendaCostco: false, tasa };
+            }
+            if (card.cuentas.cashback) {
+                const enCostco = opts.en_costco !== undefined ? Boolean(opts.en_costco) : /costco/.test(normStr(concepto));
+                const tasa = enCostco
+                    ? (card.cuentas.cashback.tasaCostco !== undefined ? card.cuentas.cashback.tasaCostco : 0.03)
+                    : (card.cuentas.cashback.tasaGeneral !== undefined ? card.cuentas.cashback.tasaGeneral : 0.02);
+                const cb = opts.cashback_monto !== undefined ? round2(opts.cashback_monto) : round2(monto * tasa);
+                return { tipo: 'cashback', monto: cb, pts: 0, esTiendaCostco: enCostco, tasa };
+            }
+            return { tipo: null, monto: 0, pts: 0, esTiendaCostco: false, tasa: 0 };
+        }
+
         function switchCommandTab(tab) {
             const tabCodigo = document.getElementById('tabCodigo');
             const tabIA = document.getElementById('tabIA');
@@ -1170,7 +1248,6 @@
             }
         }
 
-        // --- PARSER DE CÓDIGOS ---
         function parseMontoOPuntos(raw) {
             const s = String(raw || '').trim().toLowerCase();
             if (s.endsWith('pts') || s.endsWith('pt')) {
@@ -1184,18 +1261,25 @@
             const s = normStr(raw).replace(/\s+/g, '');
             if (!s || s === 'efectivo' || s === 'efe' || s === 'cash') return { tipo: 'efectivo', id: 'efectivo' };
             if (s.includes('_')) {
-                const [idPart, subRaw] = s.split('_');
-                let tipo = 'debito';
-                if (/^(meli|melidolar|dolar)$/.test(subRaw)) tipo = 'meli';
-                else if (/^(premia|cashback|puntos)$/.test(subRaw)) tipo = 'premia';
-                else if (/^(cre|credito|tc)$/.test(subRaw)) tipo = 'credito';
-                return { tipo, id: idPart };
+                const idx = s.lastIndexOf('_');
+                const idPart = s.slice(0, idx);
+                const subRaw = s.slice(idx + 1);
+                const c = getCard(idPart);
+                if (/^(meli|melidolar|dolar)$/.test(subRaw)) return { tipo: 'meli', id: idPart };
+                if (/^(premia|puntos)$/.test(subRaw)) return { tipo: 'premia', id: idPart };
+                if (/^(cashback|cb|reembolso|costcocb)$/.test(subRaw)) {
+                    if (c && !c.cuentas.cashback && c.cuentas.premia) return { tipo: 'premia', id: c.id };
+                    return { tipo: 'cashback', id: idPart };
+                }
+                if (/^(cre|credito|tc)$/.test(subRaw)) return { tipo: 'credito', id: idPart };
+                return { tipo: 'debito', id: idPart };
             }
             const card = getCard(s);
             if (card) {
                 if (card.cuentas.debito) return { tipo: 'debito', id: card.id };
                 if (card.cuentas.meliDolar) return { tipo: 'meli', id: card.id };
                 if (card.cuentas.premia) return { tipo: 'premia', id: card.id };
+                if (card.cuentas.cashback) return { tipo: 'cashback', id: card.id };
                 if (card.cuentas.credito) return { tipo: 'credito', id: card.id };
             }
             return { tipo: 'debito', id: s };
@@ -1240,11 +1324,22 @@
                 else if (cmd === 'GASTO_EFE' || cmd === 'GASTO_EFECTIVO') acciones.push({ action: 'gasto_efectivo', monto: parseMontoOPuntos(parts[1]), concepto: parts[2] || 'Gasto en efectivo' });
                 else if (cmd === 'DEP_DEB' || cmd === 'DEPOSITO_DEBITO') acciones.push({ action: 'deposito_debito', tarjeta_id: parts[1], monto: parseMontoOPuntos(parts[2]) });
                 else if (cmd === 'DEP_MELI' || cmd === 'DEPOSITO_MELI') acciones.push({ action: 'deposito_meli', tarjeta_id: parts[1], monto: parseMontoOPuntos(parts[2]) });
-                else if (cmd === 'DEP_PREMIA' || cmd === 'CASHBACK' || cmd === 'PREMIA') acciones.push({ action: 'deposito_premia', tarjeta_id: parts[1] || 'citibanamex', monto: parseMontoOPuntos(parts[2]) });
+                else if (cmd === 'DEP_PREMIA' || cmd === 'PREMIA') acciones.push({ action: 'deposito_premia', tarjeta_id: parts[1] || 'citibanamex', monto: parseMontoOPuntos(parts[2]) });
                 else if (cmd === 'USO_PREMIA' || cmd === 'GASTO_PREMIA') acciones.push({ action: 'gasto_premia', tarjeta_id: parts[1] || 'citibanamex', monto: parseMontoOPuntos(parts[2]), concepto: parts[3] || 'Uso de cashback Premia' });
+                else if (cmd === 'DEP_CB' || cmd === 'DEP_COSTCO' || cmd === 'REEMBOLSO' || cmd === 'CASHBACK') acciones.push({ action: 'deposito_cashback', tarjeta_id: parts[1] || 'costco', monto: parseMontoOPuntos(parts[2]) });
+                else if (cmd === 'USO_CB' || cmd === 'USO_COSTCO' || cmd === 'GASTO_CB') acciones.push({ action: 'gasto_cashback', tarjeta_id: parts[1] || 'costco', monto: parseMontoOPuntos(parts[2]), concepto: parts[3] || 'Uso de reembolso' });
                 else if (cmd === 'GASTO_CRE' || cmd === 'GASTO_CREDITO') {
-                    const flag = normStr(parts[4] || '');
-                    acciones.push({ action: 'gasto_credito', tarjeta_id: parts[1], monto: parseMontoOPuntos(parts[2]), concepto: parts[3] || 'Gasto Extra', sin_premia: flag.includes('sin_premia'), es_fijo: flag.includes('fijo') ? true : undefined });
+                    const flags = normStr(parts.slice(4).join(' '));
+                    acciones.push({
+                        action: 'gasto_credito',
+                        tarjeta_id: parts[1],
+                        monto: parseMontoOPuntos(parts[2]),
+                        concepto: parts[3] || 'Gasto Extra',
+                        sin_premia: flags.includes('sin_premia'),
+                        sin_cashback: flags.includes('sin_cashback'),
+                        en_costco: flags.includes('en_costco') ? true : undefined,
+                        es_fijo: flags.includes('fijo') ? true : undefined
+                    });
                 } else if (cmd === 'MSI' || cmd === 'COMPRA_MSI') {
                     acciones.push({ action: 'compra_msi', tarjeta_id: parts[1], monto: parseMontoOPuntos(parts[2]), concepto: parts[3] || 'Compra a MSI', meses: parseInt(parts[4], 10), pagos_realizados: parseInt(parts[5] || '0', 10) || 0 });
                 } else if (cmd === 'PAGO' || cmd === 'PAGO_DEUDA') {
@@ -1261,18 +1356,20 @@
             return acciones;
         }
 
+        function nombreSubcuenta(tipo, id) {
+            if (tipo === 'efectivo' || id === 'efectivo') return 'Efectivo Físico';
+            const c = getCard(id);
+            if (!c) return `${id} (${tipo})`;
+            if (tipo === 'meli') return `${c.nombre} (Meli Dólar)`;
+            if (tipo === 'premia') return `${c.nombre} (Premia)`;
+            if (tipo === 'cashback') return `${c.nombre} (${c.cuentas.cashback?.etiqueta || 'Reembolso'})`;
+            if (tipo === 'credito') return `${c.nombre} (Crédito)`;
+            return `${c.nombre} (Débito)`;
+        }
+
         function validarYDescribirAcciones(acciones) {
             const resumen = [];
             const errores = [];
-            const nombreOrigen = (tipo, id) => {
-                if (tipo === 'efectivo' || id === 'efectivo') return 'Efectivo Físico';
-                const c = getCard(id);
-                if (!c) return `${id} (${tipo})`;
-                if (tipo === 'meli') return `${c.nombre} (Meli Dólar)`;
-                if (tipo === 'premia') return `${c.nombre} (Premia)`;
-                if (tipo === 'credito') return `${c.nombre} (Crédito)`;
-                return `${c.nombre} (Débito)`;
-            };
 
             acciones.forEach((act, i) => {
                 const n = i + 1;
@@ -1304,18 +1401,27 @@
                     if (!card || !card.cuentas.premia) errores.push(`#${n}: cuenta Premia no encontrada en "${act.tarjeta_id}".`);
                     else if (!(act.monto > 0)) errores.push(`#${n}: monto inválido.`);
                     else resumen.push(`-${formatC(act.monto)} de Premia de ${card.nombre} (${act.concepto || 'Retiro/Uso'}).`);
+                } else if (act.action === 'deposito_cashback') {
+                    const card = getCard(act.tarjeta_id);
+                    if (!card || !card.cuentas.cashback) errores.push(`#${n}: cuenta de reembolso no encontrada en "${act.tarjeta_id}".`);
+                    else if (!(act.monto > 0)) errores.push(`#${n}: monto inválido.`);
+                    else resumen.push(`+${formatC(act.monto)} en ${card.cuentas.cashback.etiqueta || 'Reembolso'} de ${card.nombre}.`);
+                } else if (act.action === 'gasto_cashback') {
+                    const card = getCard(act.tarjeta_id);
+                    if (!card || !card.cuentas.cashback) errores.push(`#${n}: cuenta de reembolso no encontrada en "${act.tarjeta_id}".`);
+                    else if (!(act.monto > 0)) errores.push(`#${n}: monto inválido.`);
+                    else resumen.push(`-${formatC(act.monto)} de ${card.cuentas.cashback.etiqueta || 'Reembolso'} de ${card.nombre} (${act.concepto || 'Uso'}).`);
                 } else if (act.action === 'gasto_credito') {
                     const card = getCard(act.tarjeta_id);
                     if (!card || !card.cuentas.credito) errores.push(`#${n}: crédito no encontrado en "${act.tarjeta_id}".`);
                     else if (!(act.monto > 0)) errores.push(`#${n}: monto inválido.`);
                     else {
                         const fijo = act.es_fijo !== undefined ? act.es_fijo : esGastoFijo(act.concepto || '');
-                        let extraPremia = '';
-                        if (card.cuentas.premia && !act.sin_premia) {
-                            const cb = act.cashback_premia !== undefined ? Number(act.cashback_premia) : round2(act.monto * (card.cuentas.premia.tasaCashback || 0.014));
-                            if (cb > 0) extraPremia = ` + ${formatC(cb)} cashback (${Math.round(cb * 10)} pts)`;
-                        }
-                        resumen.push(`Gasto ${formatC(act.monto)} en ${card.nombre} (${act.concepto || 'Gasto Extra'})${fijo ? ' [fijo]' : ' [extra]'}${extraPremia}.`);
+                        const cb = calcularCashbackGasto(card, act.monto, act.concepto || '', act);
+                        let extraCb = '';
+                        if (cb.tipo === 'premia' && cb.monto > 0) extraCb = ` + ${formatC(cb.monto)} Premia (${cb.pts} pts)`;
+                        else if (cb.tipo === 'cashback' && cb.monto > 0) extraCb = ` + ${formatC(cb.monto)} reembolso (${round2(cb.tasa * 100)}%${cb.esTiendaCostco ? ' tienda Costco' : ''})`;
+                        resumen.push(`Gasto ${formatC(act.monto)} en ${card.nombre} (${act.concepto || 'Gasto Extra'})${fijo ? ' [fijo]' : ' [extra]'}${extraCb}.`);
                     }
                 } else if (act.action === 'compra_msi') {
                     const card = getCard(act.tarjeta_id);
@@ -1334,12 +1440,12 @@
                     if (!cardDest || !cardDest.cuentas.credito) errores.push(`#${n}: tarjeta destino "${act.tarjeta_id}" no encontrada.`);
                     else if (!(act.monto > 0)) errores.push(`#${n}: monto inválido.`);
                     else if (act.origen_tipo !== 'efectivo' && act.origen_id !== 'efectivo' && !getCard(act.origen_id)) errores.push(`#${n}: origen "${act.origen_id}" no encontrado.`);
-                    else resumen.push(`Pago de ${formatC(act.monto)} a ${cardDest.nombre} desde ${nombreOrigen(act.origen_tipo, act.origen_id)}.`);
+                    else resumen.push(`Pago de ${formatC(act.monto)} a ${cardDest.nombre} desde ${nombreSubcuenta(act.origen_tipo, act.origen_id)}.`);
                 } else if (act.action === 'transferencia') {
                     if (!(act.monto > 0)) errores.push(`#${n}: monto inválido.`);
                     else if (act.origen_tipo !== 'efectivo' && act.origen_id !== 'efectivo' && !getCard(act.origen_id)) errores.push(`#${n}: origen "${act.origen_id}" no encontrado.`);
                     else if (act.destino_tipo !== 'efectivo' && act.destino_id !== 'efectivo' && !getCard(act.destino_id)) errores.push(`#${n}: destino "${act.destino_id}" no encontrado.`);
-                    else resumen.push(`Transferencia ${formatC(act.monto)}: ${nombreOrigen(act.origen_tipo, act.origen_id)} → ${nombreOrigen(act.destino_tipo, act.destino_id)}.`);
+                    else resumen.push(`Transferencia ${formatC(act.monto)}: ${nombreSubcuenta(act.origen_tipo, act.origen_id)} → ${nombreSubcuenta(act.destino_tipo, act.destino_id)}.`);
                 } else if (act.action === 'realizar_corte') {
                     const card = getCard(act.tarjeta_id);
                     if (!card || !card.cuentas.credito) errores.push(`#${n}: tarjeta "${act.tarjeta_id}" no encontrada.`);
@@ -1363,14 +1469,9 @@
                 const acciones = parsearEntradaCodigo(document.getElementById('quickCodeInput').value);
                 const { resumen, errores } = validarYDescribirAcciones(acciones);
                 let html = '';
-                if (resumen.length > 0) {
-                    html += `<p style="margin:0; font-weight:700;">Vista previa (${resumen.length} movimiento${resumen.length > 1 ? 's' : ''}):</p><ul>` + resumen.map(r => `<li>${escapeHtml(r)}</li>`).join('') + `</ul>`;
-                }
-                if (errores.length > 0) {
-                    html += `<p style="margin:8px 0 0 0; font-weight:700;">Errores detectados:</p><ul>` + errores.map(e => `<li>${escapeHtml(e)}</li>`).join('') + `</ul>`;
-                } else if (resumen.length > 0) {
-                    html += `<button onclick="aplicarCodigo()" class="btn btn-xs btn-success" style="margin-top:8px;">✅ Confirmar y aplicar</button>`;
-                }
+                if (resumen.length > 0) html += `<p style="margin:0; font-weight:700;">Vista previa (${resumen.length} movimiento${resumen.length > 1 ? 's' : ''}):</p><ul>` + resumen.map(r => `<li>${escapeHtml(r)}</li>`).join('') + `</ul>`;
+                if (errores.length > 0) html += `<p style="margin:8px 0 0 0; font-weight:700;">Errores detectados:</p><ul>` + errores.map(e => `<li>${escapeHtml(e)}</li>`).join('') + `</ul>`;
+                else if (resumen.length > 0) html += `<button onclick="aplicarCodigo()" class="btn btn-xs btn-success" style="margin-top:8px;">✅ Confirmar y aplicar</button>`;
                 mostrarFeedbackCodigo(errores.length ? 'error' : 'info', html);
             } catch (e) {
                 mostrarFeedbackCodigo('error', `<b>No pude leer el código:</b> ${escapeHtml(e.message)}`);
@@ -1390,6 +1491,31 @@
                 mostrarFeedbackCodigo('ok', `<b>✅ Aplicado y guardado en la nube:</b><ul>${desc.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul><p style="margin:6px 0 0 0; font-size:10px; opacity:0.85;">Si algo no cuadró, usa ↩️ Deshacer arriba.</p>`);
             } catch (e) {
                 mostrarFeedbackCodigo('error', `<b>Error al aplicar:</b> ${escapeHtml(e.message)}`);
+            }
+        }
+
+        function restarDeOrigen(tipo, id, monto) {
+            if (tipo === 'efectivo' || id === 'efectivo') {
+                finanzas.efectivoEnMano = round2(finanzas.efectivoEnMano - monto);
+            } else {
+                let c = getCard(id);
+                if (tipo === 'debito') c.cuentas.debito.balance = round2(c.cuentas.debito.balance - monto);
+                else if (tipo === 'meli') c.cuentas.meliDolar.balance = round2(c.cuentas.meliDolar.balance - monto);
+                else if (tipo === 'premia') c.cuentas.premia.balance = round2(c.cuentas.premia.balance - monto);
+                else if (tipo === 'cashback') c.cuentas.cashback.balance = round2(c.cuentas.cashback.balance - monto);
+            }
+        }
+
+        function sumarADestino(tipo, id, monto) {
+            if (tipo === 'efectivo' || id === 'efectivo') {
+                finanzas.efectivoEnMano = round2(finanzas.efectivoEnMano + monto);
+            } else {
+                let c = getCard(id);
+                if (tipo === 'debito') c.cuentas.debito.balance = round2(c.cuentas.debito.balance + monto);
+                else if (tipo === 'meli') c.cuentas.meliDolar.balance = round2(c.cuentas.meliDolar.balance + monto);
+                else if (tipo === 'premia') c.cuentas.premia.balance = round2(c.cuentas.premia.balance + monto);
+                else if (tipo === 'cashback') c.cuentas.cashback.balance = round2(c.cuentas.cashback.balance + monto);
+                else if (tipo === 'credito') applyPaymentToCredit(c, monto);
             }
         }
 
@@ -1420,23 +1546,18 @@
                     let card = getCard(act.tarjeta_id);
                     card.cuentas.premia.balance = round2(Math.max(0, card.cuentas.premia.balance - act.monto));
                     descripciones.push(`${prefijo}: Uso de Premia (${act.concepto || 'Cashback'}) por ${formatC(act.monto)} en ${card.nombre}.`);
+                } else if (act.action === 'deposito_cashback') {
+                    let card = getCard(act.tarjeta_id);
+                    card.cuentas.cashback.balance = round2(card.cuentas.cashback.balance + act.monto);
+                    descripciones.push(`${prefijo}: +${formatC(act.monto)} en ${card.cuentas.cashback.etiqueta || 'Reembolso'} de ${card.nombre}.`);
+                } else if (act.action === 'gasto_cashback') {
+                    let card = getCard(act.tarjeta_id);
+                    card.cuentas.cashback.balance = round2(Math.max(0, card.cuentas.cashback.balance - act.monto));
+                    descripciones.push(`${prefijo}: Uso de ${card.cuentas.cashback.etiqueta || 'Reembolso'} (${act.concepto || 'Uso'}) por ${formatC(act.monto)} en ${card.nombre}.`);
                 } else if (act.action === 'transferencia') {
-                    if (act.origen_tipo === 'efectivo' || act.origen_id === 'efectivo') finanzas.efectivoEnMano = round2(finanzas.efectivoEnMano - act.monto);
-                    else {
-                        let cardOrig = getCard(act.origen_id);
-                        if (act.origen_tipo === 'debito') cardOrig.cuentas.debito.balance = round2(cardOrig.cuentas.debito.balance - act.monto);
-                        else if (act.origen_tipo === 'meli') cardOrig.cuentas.meliDolar.balance = round2(cardOrig.cuentas.meliDolar.balance - act.monto);
-                        else if (act.origen_tipo === 'premia') cardOrig.cuentas.premia.balance = round2(cardOrig.cuentas.premia.balance - act.monto);
-                    }
-                    if (act.destino_tipo === 'efectivo' || act.destino_id === 'efectivo') finanzas.efectivoEnMano = round2(finanzas.efectivoEnMano + act.monto);
-                    else {
-                        let cardDest = getCard(act.destino_id);
-                        if (act.destino_tipo === 'debito') cardDest.cuentas.debito.balance = round2(cardDest.cuentas.debito.balance + act.monto);
-                        else if (act.destino_tipo === 'meli') cardDest.cuentas.meliDolar.balance = round2(cardDest.cuentas.meliDolar.balance + act.monto);
-                        else if (act.destino_tipo === 'premia') cardDest.cuentas.premia.balance = round2(cardDest.cuentas.premia.balance + act.monto);
-                        else if (act.destino_tipo === 'credito') applyPaymentToCredit(cardDest, act.monto);
-                    }
-                    descripciones.push(`${prefijo}: Transferencia de ${formatC(act.monto)}.`);
+                    restarDeOrigen(act.origen_tipo, act.origen_id, act.monto);
+                    sumarADestino(act.destino_tipo, act.destino_id, act.monto);
+                    descripciones.push(`${prefijo}: Transferencia de ${formatC(act.monto)} (${nombreSubcuenta(act.origen_tipo, act.origen_id)} → ${nombreSubcuenta(act.destino_tipo, act.destino_id)}).`);
                 } else if (act.action === 'gasto_credito') {
                     let card = getCard(act.tarjeta_id);
                     const concepto = act.concepto || 'Gasto Extra';
@@ -1444,15 +1565,17 @@
                     card.cuentas.credito.gastosPostCorte = round2(card.cuentas.credito.gastosPostCorte + act.monto);
                     const fijo = act.es_fijo !== undefined ? act.es_fijo : esGastoFijo(concepto);
                     if (!fijo) finanzas.gastosEspontaneosSemana = round2(finanzas.gastosEspontaneosSemana + act.monto);
-                    let notePremia = '';
-                    if (card.cuentas.premia && !act.sin_premia) {
-                        const cb = act.cashback_premia !== undefined ? Number(act.cashback_premia) : round2(act.monto * (card.cuentas.premia.tasaCashback || 0.014));
-                        if (cb > 0) {
-                            card.cuentas.premia.balance = round2(card.cuentas.premia.balance + cb);
-                            notePremia = ` (+${formatC(cb)} Premia / ${Math.round(cb * 10)} pts)`;
-                        }
+
+                    const cb = calcularCashbackGasto(card, act.monto, concepto, act);
+                    let noteCb = '';
+                    if (cb.tipo === 'premia' && cb.monto > 0) {
+                        card.cuentas.premia.balance = round2(card.cuentas.premia.balance + cb.monto);
+                        noteCb = ` (+${formatC(cb.monto)} Premia / ${cb.pts} pts)`;
+                    } else if (cb.tipo === 'cashback' && cb.monto > 0) {
+                        card.cuentas.cashback.balance = round2(card.cuentas.cashback.balance + cb.monto);
+                        noteCb = ` (+${formatC(cb.monto)} ${card.cuentas.cashback.etiqueta || 'Reembolso'})`;
                     }
-                    descripciones.push(`${prefijo}: Gasto de ${formatC(act.monto)} en ${card.nombre} (${concepto})${notePremia}.`);
+                    descripciones.push(`${prefijo}: Gasto de ${formatC(act.monto)} en ${card.nombre} (${concepto})${noteCb}.`);
                 } else if (act.action === 'compra_msi') {
                     let card = getCard(act.tarjeta_id);
                     const concepto = act.concepto || 'Compra a MSI';
@@ -1473,13 +1596,7 @@
                         descripciones.push(`${prefijo}: MSI liquidado guardado en historial (${concepto}).`);
                     }
                 } else if (act.action === 'pago_deuda') {
-                    if (act.origen_tipo === 'efectivo' || act.origen_id === 'efectivo') finanzas.efectivoEnMano = round2(finanzas.efectivoEnMano - act.monto);
-                    else {
-                        let cardOrig = getCard(act.origen_id);
-                        if (act.origen_tipo === 'debito') cardOrig.cuentas.debito.balance = round2(cardOrig.cuentas.debito.balance - act.monto);
-                        else if (act.origen_tipo === 'meli') cardOrig.cuentas.meliDolar.balance = round2(cardOrig.cuentas.meliDolar.balance - act.monto);
-                        else if (act.origen_tipo === 'premia') cardOrig.cuentas.premia.balance = round2(cardOrig.cuentas.premia.balance - act.monto);
-                    }
+                    restarDeOrigen(act.origen_tipo, act.origen_id, act.monto);
                     let cardDest = getCard(act.tarjeta_id);
                     applyPaymentToCredit(cardDest, act.monto);
                     descripciones.push(`${prefijo}: Abono a deuda de ${cardDest.nombre} por ${formatC(act.monto)}.`);
@@ -1498,7 +1615,6 @@
             return descripciones;
         }
 
-        // --- IA DIRECTA ---
         function configurarAPIKey() {
             let actual = localStorage.getItem('geminiApiKey') || '';
             let key = prompt("Ingresa tu API Key de Gemini (Déjalo en blanco para borrar la actual):", actual);
@@ -1530,8 +1646,8 @@
             const tarjetasValidas = finanzas.plataformas.map(p => `'${p.id}' (${p.nombre})`).join(', ');
             const promptText = `
                 Eres un asistente financiero estricto. Devuelve SOLO un arreglo JSON con las acciones.
-                Tarjetas válidas: ${tarjetasValidas}.
-                Tipos permitidos: 'efectivo', 'debito', 'meli', 'premia', 'credito'.
+                Tarjetas válidas (distingue claramente entre Oro y Costco): ${tarjetasValidas}.
+                Tipos permitidos: 'efectivo', 'debito', 'meli', 'premia', 'cashback', 'credito'.
                 Formatos:
                 - {"action": "ingreso_efectivo", "monto": N}
                 - {"action": "gasto_efectivo", "monto": N, "concepto": "X"}
@@ -1539,8 +1655,10 @@
                 - {"action": "deposito_meli", "tarjeta_id": "ID", "monto": N}
                 - {"action": "deposito_premia", "tarjeta_id": "ID", "monto": N}
                 - {"action": "gasto_premia", "tarjeta_id": "ID", "monto": N, "concepto": "X"}
+                - {"action": "deposito_cashback", "tarjeta_id": "ID", "monto": N}
+                - {"action": "gasto_cashback", "tarjeta_id": "ID", "monto": N, "concepto": "X"}
                 - {"action": "transferencia", "origen_tipo": "TIPO", "origen_id": "ID", "destino_tipo": "TIPO", "destino_id": "ID", "monto": N}
-                - {"action": "gasto_credito", "tarjeta_id": "ID", "monto": N, "concepto": "X"}
+                - {"action": "gasto_credito", "tarjeta_id": "ID", "monto": N, "concepto": "X", "en_costco": false}
                 - {"action": "compra_msi", "tarjeta_id": "ID", "monto": N, "concepto": "X", "meses": N, "pagos_realizados": N}
                 - {"action": "pago_deuda", "tarjeta_id": "ID_CREDITO", "origen_tipo": "TIPO", "origen_id": "ID_ORIGEN", "monto": N}
                 Comando: "${comando}"
@@ -1573,7 +1691,6 @@
             }
         }
 
-        // --- RENDER PRINCIPAL ---
         function renderUI() {
             let liquidezTotal = Number(finanzas.efectivoEnMano) || 0;
             let liquidezDetalles = `<span class="text-success font-bold">💵 Efectivo: ${formatC(finanzas.efectivoEnMano)}</span>`;
@@ -1600,6 +1717,13 @@
                 if (p.cuentas.premia) {
                     liquidezTotal += p.cuentas.premia.balance;
                     if (p.cuentas.premia.balance > 0) liquidezDetalles += `<span class="text-amber"><span class="dot-sm" style="background:#D4AF37;"></span>Premia: ${formatC(p.cuentas.premia.balance)} (${Math.round(p.cuentas.premia.balance * 10)} pts)</span>`;
+                }
+                if (p.cuentas.cashback) {
+                    if (p.cuentas.cashback.incluirEnLiquidez) liquidezTotal += p.cuentas.cashback.balance;
+                    if (p.cuentas.cashback.balance > 0) {
+                        const notaAnual = p.cuentas.cashback.incluirEnLiquidez ? '' : ' (anual, no suma)';
+                        liquidezDetalles += `<span class="text-rose"><span class="dot-sm" style="background:${escapeHtml(p.color || '#E31837')};"></span>${escapeHtml(p.cuentas.cashback.etiqueta || 'Reembolso')}: ${formatC(p.cuentas.cashback.balance)}${notaAnual}</span>`;
+                    }
                 }
             });
 
@@ -1656,6 +1780,24 @@
                                 <button onclick="openModal('premia', '${escapeHtml(plat.id)}')" class="btn btn-mini btn-amber-soft">+ Abonar</button>
                                 <button onclick="openModal('restar_premia', '${escapeHtml(plat.id)}')" class="btn btn-mini btn-red-soft">- Usar</button>
                                 <button onclick="openModal('transferir', '${escapeHtml(plat.id)}_premia')" class="btn btn-mini btn-blue-soft">Transf.</button>
+                            </div>
+                        </div>`;
+                }
+                if (plat.cuentas.cashback) {
+                    const cb = plat.cuentas.cashback;
+                    const tGen = round2((cb.tasaGeneral !== undefined ? cb.tasaGeneral : 0.02) * 100);
+                    const tCos = round2((cb.tasaCostco !== undefined ? cb.tasaCostco : 0.03) * 100);
+                    const tagLiq = cb.incluirEnLiquidez ? 'en liquidez' : 'anual';
+                    subcuentasHTML += `
+                        <div class="costco-cb-box">
+                            <div style="line-height:1.25;">
+                                <div style="font-size:11px; font-weight:700;" class="text-rose">🎁 ${escapeHtml(cb.etiqueta || 'Reembolso Costco')} (${tGen}% / ${tCos}%)</div>
+                                <div style="font-size:14px; font-weight:800;" class="${cb.balance > 0 ? 'text-rose' : 'text-muted'}">${formatC(cb.balance)} <span style="font-size:10px; font-weight:400;" class="text-muted">${tagLiq}</span></div>
+                            </div>
+                            <div class="row-wrap" style="gap:4px; justify-content:flex-end;">
+                                <button onclick="openModal('cashback', '${escapeHtml(plat.id)}')" class="btn btn-mini btn-rose-soft">+ Abonar</button>
+                                <button onclick="openModal('restar_cashback', '${escapeHtml(plat.id)}')" class="btn btn-mini btn-red-soft">- Usar</button>
+                                <button onclick="openModal('transferir', '${escapeHtml(plat.id)}_cashback')" class="btn btn-mini btn-blue-soft">Transf.</button>
                             </div>
                         </div>`;
                 }
@@ -1746,7 +1888,6 @@
             document.getElementById('statDeudaTotal').textContent = "-" + formatC(window.deudaAcumuladaProyectada);
         }
 
-        // --- MODALES ---
         let modalActionType = '';
         let modalActiveCard = '';
 
@@ -1760,7 +1901,11 @@
         function openModal(type, cardId) {
             modalActionType = type;
             modalActiveCard = cardId;
-            const baseCardId = cardId ? cardId.split('_')[0] : null;
+            let baseCardId = cardId;
+            if (cardId && (type === 'transferir')) {
+                const idx = cardId.lastIndexOf('_');
+                if (idx > -1) baseCardId = cardId.slice(0, idx);
+            }
             const card = baseCardId ? finanzas.plataformas.find(p => p.id === baseCardId) : null;
 
             const dlg = document.getElementById('modalDialog');
@@ -1796,14 +1941,14 @@
                             <div class="setup-option-card warn">
                                 <div>
                                     <div style="font-weight:800; color:#FCD34D; font-size:13px; margin-bottom:4px;">🔄 Reiniciar saldos a $0 (Conserva tarjetas)</div>
-                                    <p style="margin:0; font-size:11px; line-height:1.45;" class="text-muted">Borra deudas, gastos, MSI, efectivo, débito/Meli/Premia e historial. Conserva tus tarjetas (sin Falabella y con Citibanamex Oro corte 20).</p>
+                                    <p style="margin:0; font-size:11px; line-height:1.45;" class="text-muted">Borra deudas, gastos, MSI, efectivo, débito/Meli/Premia/Reembolso e historial. Conserva tus tarjetas actuales (incluyendo Oro y Costco).</p>
                                 </div>
                                 <button onclick="ejecutarLimpieza('saldos')" class="btn btn-xs btn-yellow btn-full">Limpiar saldos e ir a capturar →</button>
                             </div>
                             <div class="setup-option-card danger">
                                 <div>
                                     <div style="font-weight:800; color:#F87171; font-size:13px; margin-bottom:4px;">🗑️ Borrado total (Desde cero)</div>
-                                    <p style="margin:0; font-size:11px; line-height:1.45;" class="text-muted">Vacía saldos, deudas, historial, gastos fijos y tarjetas extra. Deja solo Citibanamex Oro (corte día 20 + Premia) para agregar de nuevo tus bancos.</p>
+                                    <p style="margin:0; font-size:11px; line-height:1.45;" class="text-muted">Vacía saldos, deudas, historial, gastos fijos y tarjetas extra. Deja listas Citibanamex Oro (corte día 20 + Premia) y Citibanamex Costco (Reembolso Costco).</p>
                                 </div>
                                 <button onclick="ejecutarLimpieza('total')" class="btn btn-xs btn-red btn-full">Borrar todo y empezar de cero →</button>
                             </div>
@@ -1832,6 +1977,7 @@
                                     <option value="nu">Nu (Débito + Crédito)</option>
                                     <option value="mercadopago">Mercado Pago (Déb + Meli + Créd)</option>
                                     <option value="citibanamex">Citibanamex Oro (Créd + Premia)</option>
+                                    <option value="costco">Citibanamex Costco (Créd + Reembolso)</option>
                                     <option value="plata">Plata Card</option>
                                     <option value="didi">DiDi Card</option>
                                     <option value="santander">Santander</option>
@@ -1846,7 +1992,8 @@
                                     <label class="check-label"><input type="checkbox" id="newPlatCre" checked>Crédito</label>
                                     <label class="check-label"><input type="checkbox" id="newPlatDeb">Débito</label>
                                     <label class="check-label"><input type="checkbox" id="newPlatMeli">Meli Dólar</label>
-                                    <label class="check-label"><input type="checkbox" id="newPlatPremia">Premia Cashback</label>
+                                    <label class="check-label"><input type="checkbox" id="newPlatPremia">Premia</label>
+                                    <label class="check-label"><input type="checkbox" id="newPlatCb">Reembolso Costco</label>
                                 </div>
                                 <button onclick="agregarPlataformaDraft()" class="btn btn-xs btn-blue">+ Añadir</button>
                             </div>
@@ -1863,6 +2010,7 @@
                 const d = card.cuentas.debito;
                 const m = card.cuentas.meliDolar;
                 const pr = card.cuentas.premia;
+                const cb = card.cuentas.cashback;
                 inputs = `
                     <div class="stack">
                         <div class="row">
@@ -1891,7 +2039,17 @@
                         ${pr ? `
                         <div class="setup-grid-2">
                             <div><label class="label text-amber">Saldo Premia ($ MXN)</label><input type="number" step="0.01" id="epPremia" value="${pr.balance}" class="input input-sm"></div>
-                            <div><label class="label text-amber">Cashback (%)</label><input type="number" step="0.1" id="epTasaPremia" value="${round2((pr.tasaCashback || 0.014) * 100)}" class="input input-sm"></div>
+                            <div><label class="label text-amber">Cashback Premia (%)</label><input type="number" step="0.1" id="epTasaPremia" value="${round2((pr.tasaCashback !== undefined ? pr.tasaCashback : 0.014) * 100)}" class="input input-sm"></div>
+                        </div>` : ''}
+                        ${cb ? `
+                        <div class="note-box stack-sm" style="border-color:rgba(227,24,55,0.45);">
+                            <div class="font-bold text-rose">${escapeHtml(cb.etiqueta || 'Reembolso Costco')}</div>
+                            <div class="setup-grid-2">
+                                <div><label class="label">Saldo Acumulado ($)</label><input type="number" step="0.01" id="epCb" value="${cb.balance}" class="input input-sm"></div>
+                                <div><label class="label">% General</label><input type="number" step="0.1" id="epTasaGen" value="${round2((cb.tasaGeneral !== undefined ? cb.tasaGeneral : 0.02) * 100)}" class="input input-sm"></div>
+                                <div><label class="label">% Tienda Costco</label><input type="number" step="0.1" id="epTasaCostco" value="${round2((cb.tasaCostco !== undefined ? cb.tasaCostco : 0.03) * 100)}" class="input input-sm"></div>
+                            </div>
+                            <label class="check-label"><input type="checkbox" id="epCbLiq" ${cb.incluirEnLiquidez ? 'checked' : ''}><span>Incluir este reembolso en Liquidez Total</span></label>
                         </div>` : ''}
                         <button onclick="eliminarPlataformaIndividual('${escapeHtml(card.id)}')" class="btn btn-xs btn-red-soft btn-full">🗑️ Eliminar esta tarjeta/banco</button>
                     </div>`;
@@ -1984,16 +2142,38 @@
                     <input type="text" id="inputMotivoPremia" placeholder="Concepto (Ej. Despensa, Retiro cajero)" class="input">
                     <input type="number" step="0.01" id="inputMonto" placeholder="Monto en MXN a descontar" class="input">`;
             }
+            else if (type === 'cashback') {
+                const cb = card.cuentas.cashback;
+                title = `Abonar ${cb.etiqueta || 'Reembolso'} (${card.nombre})`;
+                inputs = `
+                    <div class="summary-banner" style="border-color:rgba(227,24,55,0.42);">
+                        <div style="font-size:10px;" class="text-rose">ACUMULADO ACTUAL</div>
+                        <div style="font-size:24px; font-weight:900;" class="text-rose">${formatC(cb.balance)}</div>
+                    </div>
+                    <input type="number" step="0.01" id="inputMonto" placeholder="Monto en MXN a sumar" class="input">`;
+            }
+            else if (type === 'restar_cashback') {
+                const cb = card.cuentas.cashback;
+                title = `Usar / Retirar ${cb.etiqueta || 'Reembolso'} (${card.nombre})`;
+                inputs = `
+                    <div class="summary-banner" style="border-color:rgba(227,24,55,0.42);">
+                        <div style="font-size:10px;" class="text-rose">DISPONIBLE</div>
+                        <div style="font-size:24px; font-weight:900;" class="text-rose">${formatC(cb.balance)}</div>
+                    </div>
+                    <input type="text" id="inputMotivoCb" placeholder="Concepto (Ej. Canje certificado Costco)" class="input">
+                    <input type="number" step="0.01" id="inputMonto" placeholder="Monto en MXN a descontar" class="input">`;
+            }
             else if (type === 'transferir') {
-                let subType = cardId.split('_')[1];
-                let accountName = subType === 'meli' ? 'Meli Dólar' : (subType === 'premia' ? 'Premia Cashback' : 'Débito');
-                let balance = subType === 'meli' ? card.cuentas.meliDolar.balance : (subType === 'premia' ? card.cuentas.premia.balance : card.cuentas.debito.balance);
+                const subType = cardId.slice(cardId.lastIndexOf('_') + 1);
+                const accountName = subType === 'meli' ? 'Meli Dólar' : (subType === 'premia' ? 'Premia Cashback' : (subType === 'cashback' ? (card.cuentas.cashback?.etiqueta || 'Reembolso') : 'Débito'));
+                const balance = subType === 'meli' ? card.cuentas.meliDolar.balance : (subType === 'premia' ? card.cuentas.premia.balance : (subType === 'cashback' ? card.cuentas.cashback.balance : card.cuentas.debito.balance));
                 title = `Transferir desde ${card.nombre} (${accountName})`;
                 let destOptions = `<option value="efectivo_efectivo">💵 Efectivo Físico</option>`;
                 finanzas.plataformas.forEach(p => {
                     if (p.cuentas.debito && `${p.id}_debito` !== cardId) destOptions += `<option value="${escapeHtml(p.id)}_debito">💳 ${escapeHtml(p.nombre)} (Débito)</option>`;
                     if (p.cuentas.meliDolar && `${p.id}_meli` !== cardId) destOptions += `<option value="${escapeHtml(p.id)}_meli">💲 ${escapeHtml(p.nombre)} (Meli Dólar)</option>`;
                     if (p.cuentas.premia && `${p.id}_premia` !== cardId) destOptions += `<option value="${escapeHtml(p.id)}_premia">⭐ ${escapeHtml(p.nombre)} (Premia)</option>`;
+                    if (p.cuentas.cashback && `${p.id}_cashback` !== cardId) destOptions += `<option value="${escapeHtml(p.id)}_cashback">🎁 ${escapeHtml(p.nombre)} (${escapeHtml(p.cuentas.cashback.etiqueta || 'Reembolso')})</option>`;
                     if (p.cuentas.credito && (p.cuentas.credito.deudaAlCorte > 0 || p.cuentas.credito.gastosPostCorte > 0)) destOptions += `<option value="${escapeHtml(p.id)}_credito">⚠️ Pagar Deuda de ${escapeHtml(p.nombre)} (Crédito)</option>`;
                 });
                 inputs = `
@@ -2012,6 +2192,7 @@
                     if (p.cuentas.debito && p.cuentas.debito.balance > 0) origenes.push({ id: `${p.id}_debito`, nombre: `💳 ${p.nombre} (Débito)`, saldo: p.cuentas.debito.balance });
                     if (p.cuentas.meliDolar && p.cuentas.meliDolar.balance > 0) origenes.push({ id: `${p.id}_meli`, nombre: `💲 ${p.nombre} (Meli Dólar)`, saldo: p.cuentas.meliDolar.balance });
                     if (p.cuentas.premia && p.cuentas.premia.balance > 0) origenes.push({ id: `${p.id}_premia`, nombre: `⭐ ${p.nombre} (Premia)`, saldo: p.cuentas.premia.balance });
+                    if (p.cuentas.cashback && p.cuentas.cashback.balance > 0) origenes.push({ id: `${p.id}_cashback`, nombre: `🎁 ${p.nombre} (${p.cuentas.cashback.etiqueta || 'Reembolso'})`, saldo: p.cuentas.cashback.balance });
                 });
                 inputs = `
                     <div class="summary-banner" style="display:flex; justify-content:space-around;">
@@ -2025,11 +2206,30 @@
             }
             else if (type === 'gasto') {
                 title = `Nuevo gasto en ${card.nombre}`;
-                const premiaCheck = card.cuentas.premia ? `
-                    <label class="check-label note-box" style="border-color:rgba(212,175,55,0.4); color:#FCD34D;">
-                        <input type="checkbox" id="chkAplicarPremia" checked>
-                        <span>Sumar cashback Premia automático (${round2((card.cuentas.premia.tasaCashback || 0.014) * 100)}%)</span>
-                    </label>` : '';
+                let cbUI = '';
+                if (card.cuentas.premia) {
+                    const pct = round2((card.cuentas.premia.tasaCashback !== undefined ? card.cuentas.premia.tasaCashback : 0.014) * 100);
+                    cbUI = `
+                        <label class="check-label note-box" style="border-color:rgba(212,175,55,0.4); color:#FCD34D;">
+                            <input type="checkbox" id="chkAplicarPremia" checked>
+                            <span>Sumar cashback Premia automático (${pct}%)</span>
+                        </label>`;
+                } else if (card.cuentas.cashback) {
+                    const tGen = round2((card.cuentas.cashback.tasaGeneral !== undefined ? card.cuentas.cashback.tasaGeneral : 0.02) * 100);
+                    const tCos = round2((card.cuentas.cashback.tasaCostco !== undefined ? card.cuentas.cashback.tasaCostco : 0.03) * 100);
+                    cbUI = `
+                        <div class="note-box stack-sm" style="border-color:rgba(227,24,55,0.42);">
+                            <label class="check-label" style="color:#FDA4AF;">
+                                <input type="checkbox" id="chkAplicarCashback" checked>
+                                <span>Sumar ${escapeHtml(card.cuentas.cashback.etiqueta || 'Reembolso Costco')} automático</span>
+                            </label>
+                            <label class="check-label" style="font-size:11px;">
+                                <input type="checkbox" id="chkEnCostco">
+                                <span>Compra en Costco / costco.com.mx (${tCos}% en vez de ${tGen}%)</span>
+                            </label>
+                        </div>`;
+                }
+
                 inputs = `
                     <div>
                         <label class="label">Seleccionar Concepto:</label>
@@ -2038,7 +2238,7 @@
                             <option value="fixed">Seleccionar de pagos fijos</option>
                         </select>
                     </div>
-                    <div id="manualConceptInput"><input type="text" id="inputConcepto" placeholder="¿En qué gastaste? (Ej. Gasolina, Cine)" class="input"></div>
+                    <div id="manualConceptInput"><input type="text" id="inputConcepto" placeholder="¿En qué gastaste? (Ej. Gasolina, Costco)" class="input"></div>
                     <div id="fixedConceptDropdown" class="hidden">
                         <select id="selectFixedExpense" class="select">
                             <option value="">-- Seleccionar pago fijo --</option>
@@ -2046,7 +2246,7 @@
                         </select>
                     </div>
                     <input type="number" step="0.01" id="inputMonto" placeholder="Monto total del gasto" class="input">
-                    ${premiaCheck}
+                    ${cbUI}
                     <p style="margin:0; font-size:11px;" class="text-muted">* Gastos de tu lista de básicos no afectarán tu Disponible Semanal.</p>`;
                 setTimeout(() => {
                     document.getElementById('conceptSelectionMode').addEventListener('change', (e) => {
@@ -2063,6 +2263,13 @@
                     document.getElementById('selectFixedExpense').addEventListener('change', (e) => {
                         document.getElementById('inputConcepto').value = e.target.value;
                     });
+                    const conceptoInput = document.getElementById('inputConcepto');
+                    const chkEnCostco = document.getElementById('chkEnCostco');
+                    if (conceptoInput && chkEnCostco) {
+                        conceptoInput.addEventListener('input', () => {
+                            if (/costco/.test(normStr(conceptoInput.value))) chkEnCostco.checked = true;
+                        });
+                    }
                 }, 0);
             }
             else if (type === 'msi') {
@@ -2072,7 +2279,7 @@
                     <div><label class="label">Costo Total:</label><input type="number" step="0.01" id="inputMonto" placeholder="Ej. 12000" class="input"></div>
                     <div><label class="label">Plazo de meses:</label><select id="inputMeses" class="select"><option value="3">3 Meses</option><option value="4">4 Meses</option><option value="5">5 Meses</option><option value="6">6 Meses</option><option value="9">9 Meses</option><option value="12">12 Meses</option><option value="18">18 Meses</option><option value="24">24 Meses</option></select></div>
                     <div><label class="label">Pagos ya realizados (Opcional):</label><input type="number" min="0" id="inputPagosRealizados" value="0" class="input"></div>
-                    <p style="margin:0; font-size:11px;" class="text-muted">Si ya llevas el pago 3, escribe 3 para que no se vuelva a cobrar este mes. Los MSI no generan Puntos Premia.</p>`;
+                    <p style="margin:0; font-size:11px;" class="text-muted">Si ya llevas el pago 3, escribe 3 para que no se vuelva a cobrar este mes.</p>`;
             }
             else if (type === 'detalle') {
                 title = `Historial de ${card.nombre}`;
@@ -2145,7 +2352,6 @@
             renderUI();
         }
 
-        // --- ASISTENTE LIMPIAR Y CONFIGURAR ---
         window.switchSetupTab = function (tab) {
             const pLimpiar = document.getElementById('setupPanelLimpiar');
             const pMeter = document.getElementById('setupPanelMeter');
@@ -2172,13 +2378,18 @@
 
         window.ejecutarLimpieza = function (modo) {
             const msg = modo === 'total'
-                ? "¿Seguro que deseas BORRAR TODO? Quedará solo Citibanamex Oro limpia para empezar de cero."
-                : "¿Seguro que deseas LIMPIAR todos los saldos, deudas, MSI, efectivo e historial a $0? Se conservan tus tarjetas (sin Falabella, con Citibanamex Oro).";
+                ? "¿Seguro que deseas BORRAR TODO? Quedarán solo Citibanamex Oro y Citibanamex Costco limpias en $0."
+                : "¿Seguro que deseas LIMPIAR todos los saldos, deudas, MSI, efectivo e historial a $0? Se conservan tus tarjetas actuales.";
             if (!confirm(msg)) return;
             if (document.getElementById('chkBackupAntes')?.checked) descargarRespaldo();
 
             if (modo === 'total') {
-                finanzas = { ingresoSemanal: 0, efectivoEnMano: 0, gastosEspontaneosSemana: 0, gastosSemanalesFijos: [], plataformas: [crearCitibanamexOro()] };
+                finanzas = {
+                    ingresoSemanal: 0, efectivoEnMano: 0, gastosEspontaneosSemana: 0,
+                    gastosSemanalesFijos: [],
+                    migracionesAplicadas: { falabellaRemovida: true, citibanamexOro: true, citibanamexCostco: true },
+                    plataformas: [crearCitibanamexOro(), crearCitibanamexCostco()]
+                };
             } else {
                 sanitizarYAplicarMigracion(finanzas);
                 finanzas.efectivoEnMano = 0;
@@ -2187,6 +2398,7 @@
                     if (p.cuentas.debito) p.cuentas.debito.balance = 0;
                     if (p.cuentas.meliDolar) p.cuentas.meliDolar.balance = 0;
                     if (p.cuentas.premia) p.cuentas.premia.balance = 0;
+                    if (p.cuentas.cashback) p.cuentas.cashback.balance = 0;
                     if (p.cuentas.credito) {
                         p.cuentas.credito.deudaAlCorte = 0;
                         p.cuentas.credito.gastosPostCorte = 0;
@@ -2211,7 +2423,7 @@
             const banner = document.getElementById('setupBannerMeter');
             banner.classList.remove('hidden');
             banner.innerHTML = modo === 'total'
-                ? "✅ <b>Todo quedó limpio desde cero.</b> Agrega tus bancos abajo y pulsa <b>Guardar Todo en la Nube</b>."
+                ? "✅ <b>Todo quedó limpio desde cero.</b> Captura Oro, Costco y agrega tus otros bancos abajo."
                 : "✅ <b>Saldos y deudas en $0.</b> Captura tus montos nuevos abajo y pulsa <b>Guardar Todo en la Nube</b>.";
         };
 
@@ -2236,6 +2448,7 @@
                         ${p.cuentas.debito ? `<div><label class="label">Débito ($)</label><input type="number" step="0.01" value="${p.cuentas.debito.balance}" class="input input-sm" oninput="window.setupDraft.plataformas[${idx}].cuentas.debito.balance = parseFloat(this.value)||0"></div>` : ''}
                         ${p.cuentas.meliDolar ? `<div><label class="label text-blue">Meli Dólar ($)</label><input type="number" step="0.01" value="${p.cuentas.meliDolar.balance}" class="input input-sm" oninput="window.setupDraft.plataformas[${idx}].cuentas.meliDolar.balance = parseFloat(this.value)||0"></div>` : ''}
                         ${p.cuentas.premia ? `<div><label class="label text-amber">Premia ($ MXN)</label><input type="number" step="0.01" value="${p.cuentas.premia.balance}" class="input input-sm" oninput="window.setupDraft.plataformas[${idx}].cuentas.premia.balance = parseFloat(this.value)||0"></div>` : ''}
+                        ${p.cuentas.cashback ? `<div><label class="label text-rose">Reembolso ($)</label><input type="number" step="0.01" value="${p.cuentas.cashback.balance}" class="input input-sm" oninput="window.setupDraft.plataformas[${idx}].cuentas.cashback.balance = parseFloat(this.value)||0"></div>` : ''}
                         ${p.cuentas.credito ? `
                             <div><label class="label">Límite ($)</label><input type="number" value="${p.cuentas.credito.limite}" class="input input-sm" oninput="window.setupDraft.plataformas[${idx}].cuentas.credito.limite = parseFloat(this.value)||0"></div>
                             <div><label class="label text-danger">Deuda Corte ($)</label><input type="number" step="0.01" value="${p.cuentas.credito.deudaAlCorte}" class="input input-sm" oninput="window.setupDraft.plataformas[${idx}].cuentas.credito.deudaAlCorte = parseFloat(this.value)||0; window.setupDraft.plataformas[${idx}].cuentas.credito.pagado = (parseFloat(this.value)||0) === 0;"></div>
@@ -2256,6 +2469,7 @@
             document.getElementById('newPlatDeb').checked = p.debito;
             document.getElementById('newPlatMeli').checked = p.meli;
             document.getElementById('newPlatPremia').checked = p.premia;
+            document.getElementById('newPlatCb').checked = p.cashback;
         };
 
         window.agregarPlataformaDraft = function () {
@@ -2268,6 +2482,7 @@
             if (document.getElementById('newPlatDeb').checked) cuentas.debito = { balance: 0 };
             if (document.getElementById('newPlatMeli').checked) cuentas.meliDolar = { balance: 0 };
             if (document.getElementById('newPlatPremia').checked) cuentas.premia = { balance: 0, tasaCashback: 0.014 };
+            if (document.getElementById('newPlatCb').checked) cuentas.cashback = { balance: 0, tasaGeneral: 0.02, tasaCostco: 0.03, incluirEnLiquidez: false, etiqueta: 'Reembolso Costco' };
             if (document.getElementById('newPlatCre').checked) {
                 cuentas.credito = { limite: 0, deudaAlCorte: 0, gastosPostCorte: 0, fechaCorte: preset?.fechaCorte || 1, fechaPago: preset?.fechaPago || 15, pagado: true, msi: [], transacciones: [] };
             }
@@ -2311,7 +2526,11 @@
             }
 
             guardarSnapshot();
-            const baseCardId = modalActiveCard ? modalActiveCard.split('_')[0] : null;
+            let baseCardId = modalActiveCard;
+            if (modalActiveCard && modalActionType === 'transferir') {
+                const idx = modalActiveCard.lastIndexOf('_');
+                if (idx > -1) baseCardId = modalActiveCard.slice(0, idx);
+            }
             const card = baseCardId ? finanzas.plataformas.find(p => p.id === baseCardId) : null;
 
             if (modalActionType === 'editar_plataforma') {
@@ -2332,6 +2551,14 @@
                     card.cuentas.premia.balance = parseFloat(document.getElementById('epPremia').value) || 0;
                     const pct = parseFloat(document.getElementById('epTasaPremia').value);
                     if (!isNaN(pct) && pct >= 0) card.cuentas.premia.tasaCashback = pct / 100;
+                }
+                if (card.cuentas.cashback && document.getElementById('epCb')) {
+                    card.cuentas.cashback.balance = parseFloat(document.getElementById('epCb').value) || 0;
+                    const pGen = parseFloat(document.getElementById('epTasaGen').value);
+                    const pCos = parseFloat(document.getElementById('epTasaCostco').value);
+                    if (!isNaN(pGen) && pGen >= 0) card.cuentas.cashback.tasaGeneral = pGen / 100;
+                    if (!isNaN(pCos) && pCos >= 0) card.cuentas.cashback.tasaCostco = pCos / 100;
+                    card.cuentas.cashback.incluirEnLiquidez = document.getElementById('epCbLiq').checked;
                 }
                 registrarAccion(`Se actualizaron los parámetros de ${card.nombre}.`);
             } else if (modalActionType === 'liquidez') {
@@ -2361,27 +2588,32 @@
                 const motivo = document.getElementById('inputMotivoPremia')?.value || 'Uso de Premia';
                 if (!isNaN(monto) && monto > 0 && monto <= card.cuentas.premia.balance) { card.cuentas.premia.balance = round2(card.cuentas.premia.balance - monto); registrarAccion(`Uso de Premia en ${card.nombre}: ${motivo} por ${formatC(monto)}.`); }
                 else { undoStack.pop(); alert("Monto inválido o mayor al saldo Premia."); return; }
+            } else if (modalActionType === 'cashback') {
+                const monto = parseFloat(document.getElementById('inputMonto')?.value);
+                if (!isNaN(monto) && monto > 0) {
+                    card.cuentas.cashback.balance = round2(card.cuentas.cashback.balance + monto);
+                    registrarAccion(`${card.cuentas.cashback.etiqueta || 'Reembolso'} abonado en ${card.nombre}: ${formatC(monto)}.`);
+                }
+            } else if (modalActionType === 'restar_cashback') {
+                const monto = parseFloat(document.getElementById('inputMonto')?.value);
+                const motivo = document.getElementById('inputMotivoCb')?.value || 'Uso de reembolso';
+                if (!isNaN(monto) && monto > 0 && monto <= card.cuentas.cashback.balance) {
+                    card.cuentas.cashback.balance = round2(card.cuentas.cashback.balance - monto);
+                    registrarAccion(`Uso de ${card.cuentas.cashback.etiqueta || 'Reembolso'} en ${card.nombre}: ${motivo} por ${formatC(monto)}.`);
+                } else { undoStack.pop(); alert("Monto inválido o mayor al reembolso disponible."); return; }
             } else if (modalActionType === 'transferir') {
                 const monto = parseFloat(document.getElementById('inputMonto').value);
                 const destId = document.getElementById('selectDestino').value;
-                const sourceSubType = modalActiveCard.split('_')[1];
-                let sourceBalance = sourceSubType === 'meli' ? card.cuentas.meliDolar.balance : (sourceSubType === 'premia' ? card.cuentas.premia.balance : card.cuentas.debito.balance);
+                const sourceSubType = modalActiveCard.slice(modalActiveCard.lastIndexOf('_') + 1);
+                const sourceBalance = sourceSubType === 'meli' ? card.cuentas.meliDolar.balance : (sourceSubType === 'premia' ? card.cuentas.premia.balance : (sourceSubType === 'cashback' ? card.cuentas.cashback.balance : card.cuentas.debito.balance));
                 if (isNaN(monto) || monto <= 0) { undoStack.pop(); alert('Ingresa un monto válido.'); return; }
                 if (monto > sourceBalance) { undoStack.pop(); alert('No tienes suficientes fondos.'); return; }
-                if (sourceSubType === 'meli') card.cuentas.meliDolar.balance = round2(card.cuentas.meliDolar.balance - monto);
-                else if (sourceSubType === 'premia') card.cuentas.premia.balance = round2(card.cuentas.premia.balance - monto);
-                else card.cuentas.debito.balance = round2(card.cuentas.debito.balance - monto);
-                const destBaseId = destId.split('_')[0];
-                const destSubType = destId.split('_')[1];
-                const sourceName = sourceSubType === 'meli' ? `${card.nombre} (Meli Dólar)` : (sourceSubType === 'premia' ? `${card.nombre} (Premia)` : `${card.nombre} (Débito)`);
-                if (destBaseId === 'efectivo') { finanzas.efectivoEnMano = round2(finanzas.efectivoEnMano + monto); registrarAccion(`Transferencia de ${formatC(monto)} desde ${sourceName} a Efectivo.`); }
-                else {
-                    const destCard = finanzas.plataformas.find(p => p.id === destBaseId);
-                    if (destSubType === 'debito') { destCard.cuentas.debito.balance = round2(destCard.cuentas.debito.balance + monto); registrarAccion(`Transferencia de ${formatC(monto)} de ${sourceName} a Débito de ${destCard.nombre}.`); }
-                    else if (destSubType === 'meli') { destCard.cuentas.meliDolar.balance = round2(destCard.cuentas.meliDolar.balance + monto); registrarAccion(`Transferencia de ${formatC(monto)} de ${sourceName} a Meli Dólar de ${destCard.nombre}.`); }
-                    else if (destSubType === 'premia') { destCard.cuentas.premia.balance = round2(destCard.cuentas.premia.balance + monto); registrarAccion(`Transferencia de ${formatC(monto)} de ${sourceName} a Premia de ${destCard.nombre}.`); }
-                    else if (destSubType === 'credito') { applyPaymentToCredit(destCard, monto); registrarAccion(`Pago de ${formatC(monto)} a ${destCard.nombre} desde ${sourceName}.`); }
-                }
+                restarDeOrigen(sourceSubType, card.id, monto);
+                const dIdx = destId.lastIndexOf('_');
+                const destBaseId = destId.slice(0, dIdx);
+                const destSubType = destId.slice(dIdx + 1);
+                sumarADestino(destSubType, destBaseId, monto);
+                registrarAccion(`Transferencia de ${formatC(monto)}: ${nombreSubcuenta(sourceSubType, card.id)} → ${nombreSubcuenta(destSubType, destBaseId)}.`);
             } else if (modalActionType === 'pagar') {
                 const sourceId = document.getElementById('pagoSource').value;
                 const monto = parseFloat(document.getElementById('pagoMonto').value);
@@ -2389,17 +2621,15 @@
                 let sd = document.getElementById('pagoSource');
                 if (monto > parseFloat(sd.options[sd.selectedIndex].getAttribute('data-max'))) { undoStack.pop(); alert("Fondos insuficientes en esa cuenta."); return; }
                 if (monto > card.cuentas.credito.deudaAlCorte + card.cuentas.credito.gastosPostCorte) { undoStack.pop(); alert("El abono es mayor a la deuda actual."); return; }
-                let origenNombre = "";
-                if (sourceId === 'efectivo') { finanzas.efectivoEnMano = round2(finanzas.efectivoEnMano - monto); origenNombre = "Efectivo Físico"; }
-                else {
-                    let [platId, subType] = sourceId.split('_');
-                    let cta = finanzas.plataformas.find(p => p.id === platId);
-                    if (subType === 'debito') { cta.cuentas.debito.balance = round2(cta.cuentas.debito.balance - monto); origenNombre = `${cta.nombre} (Débito)`; }
-                    if (subType === 'meli') { cta.cuentas.meliDolar.balance = round2(cta.cuentas.meliDolar.balance - monto); origenNombre = `${cta.nombre} (Meli Dólar)`; }
-                    if (subType === 'premia') { cta.cuentas.premia.balance = round2(cta.cuentas.premia.balance - monto); origenNombre = `${cta.nombre} (Premia)`; }
+                let origTipo = 'efectivo', origBaseId = 'efectivo';
+                if (sourceId !== 'efectivo') {
+                    const sIdx = sourceId.lastIndexOf('_');
+                    origBaseId = sourceId.slice(0, sIdx);
+                    origTipo = sourceId.slice(sIdx + 1);
                 }
+                restarDeOrigen(origTipo, origBaseId, monto);
                 applyPaymentToCredit(card, monto);
-                registrarAccion(`Se abonó ${formatC(monto)} a ${card.nombre} desde ${origenNombre}.`);
+                registrarAccion(`Se abonó ${formatC(monto)} a ${card.nombre} desde ${nombreSubcuenta(origTipo, origBaseId)}.`);
             } else {
                 const monto = parseFloat(document.getElementById('inputMonto')?.value);
                 if (isNaN(monto) || monto <= 0) { undoStack.pop(); alert('Ingresa un monto válido.'); return; }
@@ -2411,14 +2641,24 @@
                     c.transacciones.push({ concepto: concepto, monto: monto });
                     c.gastosPostCorte = round2(c.gastosPostCorte + monto);
                     if (!esGastoFijo(concepto)) finanzas.gastosEspontaneosSemana = round2(finanzas.gastosEspontaneosSemana + monto);
-                    let notePremia = '';
-                    const chk = document.getElementById('chkAplicarPremia');
-                    if (card.cuentas.premia && chk && chk.checked) {
-                        const cb = round2(monto * (card.cuentas.premia.tasaCashback || 0.014));
-                        card.cuentas.premia.balance = round2(card.cuentas.premia.balance + cb);
-                        notePremia = ` (+${formatC(cb)} Premia / ${Math.round(cb * 10)} pts)`;
+
+                    let cbOpts = {};
+                    if (card.cuentas.premia) {
+                        if (!document.getElementById('chkAplicarPremia')?.checked) cbOpts.sin_premia = true;
+                    } else if (card.cuentas.cashback) {
+                        if (!document.getElementById('chkAplicarCashback')?.checked) cbOpts.sin_cashback = true;
+                        else cbOpts.en_costco = Boolean(document.getElementById('chkEnCostco')?.checked);
                     }
-                    registrarAccion(`Gasto en ${card.nombre}: ${concepto} por ${formatC(monto)}${notePremia}.`);
+                    const cb = calcularCashbackGasto(card, monto, concepto, cbOpts);
+                    let noteCb = '';
+                    if (cb.tipo === 'premia' && cb.monto > 0) {
+                        card.cuentas.premia.balance = round2(card.cuentas.premia.balance + cb.monto);
+                        noteCb = ` (+${formatC(cb.monto)} Premia / ${cb.pts} pts)`;
+                    } else if (cb.tipo === 'cashback' && cb.monto > 0) {
+                        card.cuentas.cashback.balance = round2(card.cuentas.cashback.balance + cb.monto);
+                        noteCb = ` (+${formatC(cb.monto)} ${card.cuentas.cashback.etiqueta || 'Reembolso'})`;
+                    }
+                    registrarAccion(`Gasto en ${card.nombre}: ${concepto} por ${formatC(monto)}${noteCb}.`);
                 } else if (modalActionType === 'msi') {
                     let concepto = document.getElementById('inputConcepto').value || 'Compra a MSI';
                     const mesesTotales = parseInt(document.getElementById('inputMeses').value, 10);
